@@ -66,7 +66,7 @@ Lấy thông tin của các luồng trực tiếp người dùng đang phát
 ##### HTTP Request
 
 ```
-GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
+GET http://{API-SERVER}/v1/livestreams/{accountId}/live
 ```
 ##### URL Parameters
 
