@@ -1,0 +1,200 @@
+# Live Channel
+
+Api cung cấp công cụ hỗ trợ App Server quản lý luồng live stream 
+Để sử dụng luồng đẩy lên từ ứng dụng từ bên thứ 3 như OBS hoặc SDK live stream, yêu cầu trả về cho người phát 2 thông số như sau: 
+
+* **streamUrl**: đường dẫn đến server rtmp lắng nghe
+* **streamId**: định danh của luồng trực tiếp
+
+Với mỗi một luồng trực tiếp được khởi tạo sẽ có tương ứng 1 **stream_id** được khởi tạo
+
+* note: Một số 
+
+## Tạo mới luồng trực tiếp
+
+Tạo luồng trực tiếp. Với luồng phát trực tiếp, hệ thống hỗ trợ 3 phương thức truyền tải như sau:
+
+* **normal**: Livestream dạng hls bình thường có độ trễ từ 10-20s
+* **low-latency**: Livestream với độ trễ thấp có độ trễ từ 5-7s
+* **ultra-low-latency**: Livestream với độ trễ tối đa có độ trễ từ 2-4s
+
+##### HTTP Request
+
+```
+POST http://{API-SERVER}/v1/livestreams/{accountId}/live
+```
+
+##### URL Parameters
+
+| Parameter | Description              |
+| :-------- | :----------------------- |
+| accountId | Định danh của người phát |
+
+##### Post Parameters
+
+| Parameter    | Default     | Description                                                  |
+| :----------- | :---------- | :----------------------------------------------------------- |
+| **fullName** |             | Tên đầy đủ của kênh                                          |
+| shortName    |             | Tên rút gọn của kênh                                         |
+| description  |             | Mô tả của kênh                                               |
+| tags         |             | Tags given for the event in a comma separated string.        |
+| mode         | low-latency | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
+| catchup      | true        | nếu set false, server sẽ không lưu lại video khi luồng phát kết thúc |
+
+##### Response
+
+```json
+{
+  "id": "{your-live-stream-id}",
+  "streamUrl": "rtmp://rtmp-api.example.com ... ",
+  "streamId":"VcYEMgRCO-110b7ed21b"
+}
+```
+
+## Lập lịch luồng trực tiếp
+
+Tạo một luồng trực tiếp chuẩn bị bắt đầu
+
+* Available: **coming in production**
+
+
+
+## Lấy thông tin các luồng trực tiếp
+
+Lấy thông tin của các luồng trực tiếp người dùng đang phát
+
+##### HTTP Request
+
+```
+GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
+```
+##### URL Parameters
+
+| Parameter    | Description                 |
+| :----------- | :-------------------------- |
+| accountId    | Định danh của người phát    |
+
+##### Query Parameters
+
+| Parameter | Default | Description                                                  |
+| :-------- | :------ | :----------------------------------------------------------- |
+| page      | 1       | tên trang.                                                   |
+| length    | 10      | số lượng livestream trả về trong 1 page                      |
+| order     | desc    | Sắp xếp dựa trên thời gian bắt đầu của luồng trực tiếp.  các giá trị chấp nhận : **asc**, **desc**. |
+
+##### Response
+
+```json
+{
+  "data": [
+    {
+      "id": 5201198,
+      "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
+  		"livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
+      "description": null,
+      "fullName": "Captian's Interview",
+      "shortName": null,
+      "ownerAccountId": 18855759,
+      "viewerCount": 0,
+      "createdAt": "2019-04-15T06:59:09.711Z",
+      "startTime": "2019-04-18T10:00:00.011Z",
+      "tags": [],
+      "catchup": true,
+      "mode": "low-latency"
+      "status": "init|live|ended"
+    }
+  ],
+  "total": 1,
+  "page": 1
+}
+```
+
+
+## Lấy thông tin một luồng trực tiếp với livestreamId
+
+Lấy thông tin của 1 luồng trực tiếp
+
+##### HTTP Request
+
+```
+GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
+```
+
+##### URL Parameters
+
+| Parameter    | Description                 |
+| :----------- | :-------------------------- |
+| accountId    | Định danh của người phát    |
+| livestreamId | Định danh của kênh cần dừng |
+
+##### Response
+
+```json
+{
+      "id": 5201198,
+      "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
+  		"livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
+      "description": null,
+      "fullName": "Captian's Interview",
+      "shortName": null,
+      "ownerAccountId": 18855759,
+      "viewerCount": 0,
+      "createdAt": "2019-04-15T06:59:09.711Z",
+      "startTime": "2019-04-18T10:00:00.011Z",
+      "tags": [],
+      "catchup": true,
+      "mode": "low-latency"
+      "status": "running"
+    }
+```
+
+
+## Cập nhật luồng trực tiếp
+
+Cập nhật thông tin của luồng trực tiếp 
+
+##### HTTP Request
+
+```
+PUT http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
+```
+
+##### URL Parameters
+
+| Parameter    | Description                 |
+| :----------- | :-------------------------- |
+| accountId    | Định danh của người phát    |
+| livestreamId | Định danh của kênh cần dừng |
+
+##### Form Parameters
+
+| Parameter   | Description                                                |
+| :---------- | :--------------------------------------------------------- |
+| fullName    | Tên đầy đủ của luồng trực tiếp                             |
+| shortName   | Tên ngắn gọn của luồng trực tiếp                           |
+| catchup     | bật tắt chế độ lưu trữ                                     |
+| description | Mô tả luồng trực tiếp                                      |
+| tags        | Tags given for the livestream in a comma separated string. |
+
+
+
+
+## Xoá luồng trực tiếp
+
+Api cung cấp khả năng chặn luồng trực tiếp nếu đang live hoặc xoá luồng cũ nếu đã kết thúc
+
+##### HTTP Request
+
+```
+DELETE http://{API-SERVER}/v1/livestreams/{accountId}/{livestreamId}
+```
+
+##### URL Parameters
+
+| Parameter | Description                    |
+| :-------- | :----------------------------- |
+| accountId | Định danh của người dùng |
+| livestreamId   | Định danh của kênh cần dừng |
+
+
+
