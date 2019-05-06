@@ -15,8 +15,8 @@ GET http://{API-SERVER}/v1/{video|live}/search
 | q         | -       | query string tên của luồng trực tiếp hoặc luồng đã hết       |
 | from      | -       | *from* is a time string in ISO 8601 date time format. Để sử dụng thời gian hiện tại có thể dùng keyword `now`. |
 | to        | -       | *to* is a time string in ISO 8601 date time format. Để sử dụng thời gian hiện tại có thể dùng keyword `now`. |
-| page      | 1       | Tên trang.                                                   |
-| length    | 20      | Độ dài luồng trực tiếp trả về trên một trang                 |
+| page      | 0       | Tên trang. **min**: 0                                        |
+| length    | 20      | Độ dài luồng trực tiếp trả về trên một trang, **min**: 1, **max**: 100 |
 | tags      | -       | The comma separated event tag strings.                       |
 
 
@@ -42,7 +42,7 @@ GET http://{API-SERVER}/v1/{video|live}/search
       "tags": [],
       "catchup": true,
       "mode": "low-latency"
-      "status": "running"
+      "status": "init|live|ended"
     }
   ],
   "total": 1,
