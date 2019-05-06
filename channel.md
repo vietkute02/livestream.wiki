@@ -143,8 +143,8 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
       "startTime": "2019-04-18T10:00:00.011Z",
       "tags": [],
       "catchup": true,
-      "mode": "low-latency"
-      "status": "running"
+      "mode": "low-latency",
+      "status": "init|live|ended"
     }
 ```
 
