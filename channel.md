@@ -78,8 +78,8 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
 
 | Parameter | Default | Description                                                  |
 | :-------- | :------ | :----------------------------------------------------------- |
-| page      | 1       | tên trang.                                                   |
-| length    | 10      | số lượng livestream trả về trong 1 page, min 1, max 100                      |
+| page      | 1       | tên trang. **min**: 0                                        |
+| length    | 10      | số lượng livestream trả về trong 1 page, **min** 1, **max** 100 |
 | order     | desc    | Sắp xếp dựa trên thời gian bắt đầu của luồng trực tiếp.  các giá trị chấp nhận : **asc**, **desc**. |
 
 ##### Response
