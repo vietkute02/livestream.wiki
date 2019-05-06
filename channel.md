@@ -51,7 +51,7 @@ POST http://{API-SERVER}/v1/livestreams/{accountId}/live
 }
 ```
 
-## Lập lịch luồng trực tiếp
+## Lập lịch luồng trực tiếp sắp diễn ra
 
 Tạo một luồng trực tiếp chuẩn bị bắt đầu
 
