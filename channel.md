@@ -8,7 +8,10 @@ Api cung cấp công cụ hỗ trợ App Server quản lý luồng live stream
 
 Với mỗi một luồng trực tiếp được khởi tạo sẽ có tương ứng 1 **stream_id** duy nhất
 
-* note: 
+* Trạng thái của kênh:
+  * **init**: khởi tạo luồng, chưa nhận hoặc đang xử lý được sự kiện từ thiết bị quay phát đẩy lên
+  * **live**: kênh đang trực tuyến
+  * **end**: kênh đã kết thúc
 
 ## Tạo mới luồng trực tiếp
 
@@ -81,6 +84,7 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
 | page      | 1       | tên trang. **min**: 0                                        |
 | length    | 10      | số lượng livestream trả về trong 1 page, **min** 1, **max** 100 |
 | order     | desc    | Sắp xếp dựa trên thời gian bắt đầu của luồng trực tiếp.  các giá trị chấp nhận : **asc**, **desc**. |
+| status    |         | Trạng thái của kênh muốn tìm                                 |
 
 ##### Response
 
@@ -180,15 +184,24 @@ PUT http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
 
 
 
-## Xoá luồng trực tiếp
+## Dừng, Xoá luồng trực tiếp
 
 Api cung cấp khả năng chặn luồng trực tiếp nếu đang live hoặc xoá luồng cũ nếu đã kết thúc
+
+* Lưu ý: 
+  * Với query **delete** được đặt bằng **true**. Hệ thống sẽ xoá sự kiện này, kể cả các dữ liệu đã được lưu lại
 
 ##### HTTP Request
 
 ```
 DELETE http://{API-SERVER}/v1/livestreams/{accountId}/{livestreamId}
 ```
+
+##### Query Parameters
+
+| Parameter | Default | Description                  |
+| :-------- | :------ | :--------------------------- |
+| delete    | false   | Có xoá sự kiện này hay không |
 
 ##### URL Parameters
 
