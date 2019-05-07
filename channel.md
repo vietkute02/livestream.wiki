@@ -6,12 +6,15 @@ Api cung cấp công cụ hỗ trợ App Server quản lý luồng live stream
 * **streamUrl**: đường dẫn đến server rtmp lắng nghe
 * **streamId**: định danh của luồng trực tiếp
 
-Với mỗi một luồng trực tiếp được khởi tạo sẽ có tương ứng 1 **stream_id** duy nhất
+Với mỗi một luồng trực tiếp được khởi tạo sẽ có tương ứng 1 **stream_id** duy nhất. Một số lưu ý như sau
 
 * Trạng thái của kênh:
+  * **coming**: Sự kiện sắp diễn ra
   * **init**: khởi tạo luồng, chưa nhận hoặc đang xử lý được sự kiện từ thiết bị quay phát đẩy lên
   * **live**: kênh đang trực tuyến
   * **end**: kênh đã kết thúc
+* Tags: 
+  * Hệ thống tags giúp phân category dễ dàng hơn
 
 ## Tạo mới luồng trực tiếp
 
@@ -40,7 +43,7 @@ POST http://{API-SERVER}/v1/livestreams/{accountId}/live
 | **fullName** |             | Tên đầy đủ của kênh                                          |
 | shortName    |             | Tên rút gọn của kênh                                         |
 | description  |             | Mô tả của kênh                                               |
-| tags         |             | Tags given for the event in a comma separated string.        |
+| tags         |             | Tags given for the event in a comma separated string. example: "bong-da,du-lich" |
 | mode         | low-latency | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
 | catchup      | true        | nếu set false, server sẽ không lưu lại video khi luồng phát kết thúc |
 
@@ -84,7 +87,8 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
 | page      | 1       | tên trang. **min**: 0                                        |
 | length    | 10      | số lượng livestream trả về trong 1 page, **min** 1, **max** 100 |
 | order     | desc    | Sắp xếp dựa trên thời gian bắt đầu của luồng trực tiếp.  các giá trị chấp nhận : **asc**, **desc**. |
-| status    |         | Trạng thái của kênh muốn tìm                                 |
+| status    |         | Trạng thái của kênh muốn liệt kê. Nếu không gửi lên, hệ thống sẽ order theo trạng thái của sự kiến coming -> live -> end và thời gian update sự kiện lần cuối |
+| guest     | false   | Sự kiện trả về theo góc nhìn của khách, ẩn 1 số thuộc tính cá nhân hoá |
 
 ##### Response
 
@@ -98,13 +102,15 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
-      "ownerAccountId": 18855759,
+      "ownerAccountId": '18855759',
       "viewerCount": 0,
       "createdAt": "2019-04-15T06:59:09.711Z",
       "startTime": "2019-04-18T10:00:00.011Z",
       "tags": [],
-      "catchup": true,
-      "mode": "low-latency"
+      "catchup": true,						// guest = true
+      "streamUrl": '',						// guest = true
+      "streamId": '',							// guest = true
+      "mode": "low-latency",
       "status": "init|live|ended"
     }
   ],
@@ -132,6 +138,12 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
 | accountId    | Định danh của người phát    |
 | livestreamId | Định danh của kênh cần dừng |
 
+##### Query Parameters
+
+| Parameter | Default | Description                  |
+| :-------- | :------ | :--------------------------- |
+| guest     | false   | Sự kiện trả về theo góc nhìn của khách, ẩn 1 số thuộc tính cá nhân hoá |
+
 ##### Response
 
 ```json
@@ -147,7 +159,9 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
       "createdAt": "2019-04-15T06:59:09.711Z",
       "startTime": "2019-04-18T10:00:00.011Z",
       "tags": [],
-      "catchup": true,
+      "catchup": true,						// guest = true
+      "streamUrl": '',						// guest = true
+      "streamId": '',							// guest = true
       "mode": "low-latency",
       "status": "init|live|ended"
     }
@@ -190,6 +204,7 @@ Api cung cấp khả năng chặn luồng trực tiếp nếu đang live hoặc 
 
 * Lưu ý: 
   * Với query **delete** được đặt bằng **true**. Hệ thống sẽ xoá sự kiện này, kể cả các dữ liệu đã được lưu lại
+  * Với sự kiện đang diễn ra sẽ được dừng ngay lập tức
 
 ##### HTTP Request
 
