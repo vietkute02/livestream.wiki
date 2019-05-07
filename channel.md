@@ -96,21 +96,21 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
 {
   "data": [
     {
-      "id": 5201198,
+      "id": "5201198",
       "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
-  		"livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
-  		"videoUrl": "https://cdn.example.com/livestream/list.m3u8", // status: end
+      "livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
+      "videoUrl": "https://cdn.example.com/livestream/list.m3u8", // status: end
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
-      "ownerAccountId": '18855759',
+      "ownerAccountId": "18855759",
       "viewerCount": 0,
       "createdAt": "2019-04-15T06:59:09.711Z",
       "startTime": "2019-04-18T10:00:00.011Z",
       "tags": [],
       "catchup": true,						// guest = true
-      "streamUrl": '',						// guest = true
-      "streamId": '',							// guest = true
+      "streamUrl": "",						// guest = true
+      "streamId": "",							// guest = true
       "mode": "low-latency",
       "status": "init|live|ended"
     }
@@ -151,19 +151,19 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
 {
       "id": 5201198,
       "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
-  		"livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
-  		"videoUrl": "https://cdn.example.com/livestream/list.m3u8",  // status: end
+      "livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
+      "videoUrl": "https://cdn.example.com/livestream/list.m3u8",  // status: end
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
-      "ownerAccountId": 18855759,
+      "ownerAccountId": "18855759",
       "viewerCount": 0,
       "createdAt": "2019-04-15T06:59:09.711Z",
       "startTime": "2019-04-18T10:00:00.011Z",
       "tags": [],
       "catchup": true,						// guest = true
-      "streamUrl": '',						// guest = true
-      "streamId": '',							// guest = true
+      "streamUrl": "",						// guest = true
+      "streamId": "",							// guest = true
       "mode": "low-latency",
       "status": "init|live|ended"
     }
@@ -226,6 +226,7 @@ DELETE http://{API-SERVER}/v1/livestreams/{accountId}/{livestreamId}
 | :-------- | :----------------------------- |
 | accountId | Định danh của người dùng |
 | livestreamId   | Định danh của kênh cần dừng |
+
 
 
 
