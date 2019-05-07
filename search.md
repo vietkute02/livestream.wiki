@@ -5,21 +5,26 @@ Api cung cấp công cụ tìm kiếm, liệt kê danh sách các kênh, video
 #### HTTP Request
 
 ```bash
-GET http://{API-SERVER}/v1/{video|live}/search
+GET http://{API-SERVER}/v1/livestreams/search
 ```
 
 #### Query Parameters
 
 | Parameter | Default | Description                                                  |
 | :-------- | :------ | :----------------------------------------------------------- |
-| q         | -       | query string tên của luồng trực tiếp hoặc luồng đã hết       |
+| q         | -       | query string tên của luồng trực tiếp hoặc luồng đã hết hạn. Không gửi lên hoặc gửi bằng '' để tìm tất cả |
 | from      | -       | *from* is a time string in ISO 8601 date time format. Để sử dụng thời gian hiện tại có thể dùng keyword `now`. |
 | to        | -       | *to* is a time string in ISO 8601 date time format. Để sử dụng thời gian hiện tại có thể dùng keyword `now`. |
 | page      | 0       | Tên trang. **min**: 0                                        |
 | length    | 20      | Độ dài luồng trực tiếp trả về trên một trang, **min**: 1, **max**: 100 |
 | tags      | -       | The comma separated event tag strings.                       |
+| status    |         | Trạng thái của các luồng muốn tìm                            |
 
-
+* Note: 
+  * Với trường hợp không gửi **status**: Server sẽ trả về tất cả các luồng với mọi trạng thái theo thứ tự như sau:
+    * Các sự kiến sắp diễn ra
+    * Các Sự kiện đang trực tiếp 
+    * Các Sự kiện đã kết thúc
 
 #### Response 
 
@@ -42,11 +47,12 @@ GET http://{API-SERVER}/v1/{video|live}/search
       "tags": [],
       "catchup": true,
       "mode": "low-latency"
-      "status": "init|live|ended"
+      "status": "init|live|ended|coming"
     }
   ],
   "total": 1,
   "page": 1
 }
 ```
+
 
