@@ -73,7 +73,6 @@ curl http://example.com/api -X POST \
 | Resource            | description                                                |
 | ------------------- | :--------------------------------------------------------- |
 | [Channel](channel)  | Luồng trực tiếp đang được phát hoặc chuẩn bị được phát     |
-| [Video](video)      | Đối tượng video được khởi tạo khi luồng trực tiếp kết thúc |
 | [Webhook](webhook)  | Url Callback các sự kiện live và offline luồng trực tiếp   |
 | [Search](search)    | Tìm kiếm kênh, video theo các tiêu chí đề ra               |
 | [Insighs & Analytics](analytic) | Thống kê và phân tích các luồng trực tiếp **coming soon**  |
@@ -88,5 +87,3 @@ Các bước đơn giản để có thể publish 1 luồng video trực tiếp
 * **B1**: Tạo một luồng trực tiếp để nhận về **streamUrl** và **streamId**
 * **B2**: cung cấp **streamUrl** và **streamId** cho công cụ phát trực tiếp (live stream sdk, obs … )
 * **B3**: Phát trực tiếp
-
-
