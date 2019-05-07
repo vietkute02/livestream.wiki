@@ -6,9 +6,9 @@ Api cung cấp công cụ hỗ trợ App Server quản lý luồng live stream
 * **streamUrl**: đường dẫn đến server rtmp lắng nghe
 * **streamId**: định danh của luồng trực tiếp
 
-Với mỗi một luồng trực tiếp được khởi tạo sẽ có tương ứng 1 **stream_id** được khởi tạo
+Với mỗi một luồng trực tiếp được khởi tạo sẽ có tương ứng 1 **stream_id** duy nhất
 
-* note: Một số 
+* note: 
 
 ## Tạo mới luồng trực tiếp
 
@@ -104,8 +104,9 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
       "status": "init|live|ended"
     }
   ],
-  "total": 1,
-  "page": 1
+  "total": 1, // số lượng toàn bộ kết quả
+  "length": 1, // Độ dài mảng trả về
+  "page": 0
 }
 ```
 
