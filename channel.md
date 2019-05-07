@@ -99,6 +99,7 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
       "id": 5201198,
       "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
   		"livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
+  		"videoUrl": "https://cdn.example.com/livestream/list.m3u8", // status: end
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
@@ -151,6 +152,7 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
       "id": 5201198,
       "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
   		"livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
+  		"videoUrl": "https://cdn.example.com/livestream/list.m3u8",  // status: end
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
