@@ -54,6 +54,7 @@ POST http://{API-SERVER}/v1/livestreams/{accountId}/live
 | expire           | 86400       | Thời gian hết hạn nhận tín hiệu truyền lên của kênh tính theo giây, **min**: 60, **max**: 7 * 24 * 60 * 60 (7 ngày) |
 | transcode        | true        | Có bật chế độ transcode hay không?                           |
 | transcodeProfile | "720,480"   | Số lượng profile muốn transcode, Máy chủ hiện tại hỗ trợ 4 profile bao gồm: **1080**, **720**, **480**, **360** |
+| stopTimeout   | 0        | Thời gian timeout khi luồng chủ động ngắt  tải lên tính theo giây , **min**: 0, **max**: 30 * 60 (30 phút) |
 
 ##### Response
 
