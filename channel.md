@@ -44,9 +44,9 @@ POST http://{API-SERVER}/v1/livestreams/{accountId}/live
 | shortName        |             | Tên rút gọn của kênh                                         |
 | description      |             | Mô tả của kênh                                               |
 | tags             | ""          | Tags given for the event in a comma separated string. example: "bong-da,du-lich" |
-| mode             | low-latency | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
+| mode             | normal | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
 | catchup          | true        | nếu set false, server sẽ không lưu lại video khi luồng phát kết thúc |
-| catchupType          | mp4 | loại catchup, **mp4**: lưu file catchup dưới dạng mp4, "hls": lưu catchup dưới dạng hls theo số luồng transcode |
+| catchupType          | mp4 | loại catchup, **mp4**: lưu file catchup dưới dạng mp4, **hls**: lưu catchup dưới dạng hls theo số luồng transcode |
 | thumbnail        | true        | bật tắt hỗ trợ tạo ảnh thumbnail từ luồng trực tiếp          |
 | thumbWidth       | 400         | chiều rộng của thumbnail cần tạo, **min**: 50, **max**: 1920 |
 | thumbHeight      | 400         | chiều cao của thumbnail cần tạo, **min**: 50, **max**: 1080  |
