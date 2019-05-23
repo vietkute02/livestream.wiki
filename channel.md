@@ -20,9 +20,9 @@ Với mỗi một luồng trực tiếp được khởi tạo sẽ có tương �
 
 Tạo luồng trực tiếp. Với luồng phát trực tiếp, hệ thống hỗ trợ 3 phương thức truyền tải như sau:
 
-* **normal**: Livestream dạng hls bình thường có độ trễ từ 10-20s
-* **low-latency**: Livestream với độ trễ thấp có độ trễ từ 5-7s
-* **ultra-low-latency**: Livestream với độ trễ tối đa có độ trễ từ 2-4s
+* **normal**: Livestream dạng hls bình thường có độ trễ từ 20-30s
+* **low-latency**: Livestream với độ trễ thấp có độ trễ từ 7-8s
+* **ultra-low-latency**: Livestream với độ trễ tối đa có độ trễ từ 3-4s
 
 ##### HTTP Request
 
@@ -46,6 +46,7 @@ POST http://{API-SERVER}/v1/livestreams/{accountId}/live
 | tags             | ""          | Tags given for the event in a comma separated string. example: "bong-da,du-lich" |
 | mode             | low-latency | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
 | catchup          | true        | nếu set false, server sẽ không lưu lại video khi luồng phát kết thúc |
+| catchupType          | mp4 | loại catchup, **mp4**: lưu file catchup dưới dạng mp4, "hls": lưu catchup dưới dạng hls theo số luồng transcode |
 | thumbnail        | true        | bật tắt hỗ trợ tạo ảnh thumbnail từ luồng trực tiếp          |
 | thumbWidth       | 400         | chiều rộng của thumbnail cần tạo, **min**: 50, **max**: 1920 |
 | thumbHeight      | 400         | chiều cao của thumbnail cần tạo, **min**: 50, **max**: 1080  |
