@@ -2,7 +2,7 @@
 
 ## Tổng Quan
 
-Api kết nối nội bộ, giữa App Server MyClip và Livestream Api thực hiện các tác vụ sau:
+Api kết nối nội bộ, giữa App Server và Livestream Api thực hiện các tác vụ sau:
 * Quản trị kênh: (Thêm, xoá, sửa, liệt kê danh sách kênh)
 * Thống kê kênh, hệ thống (metadata, statistic)
 * Cấu hình người dùng (giới hạn tài nguyên đối với người dùng)
