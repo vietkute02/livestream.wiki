@@ -1,4 +1,4 @@
-# Tài liệu kết nối Api Server triển khai dự án MyClip Livestream
+# Tài liệu kết nối Api Server triển khai dự án Livestream
 
 ## Tổng Quan
 
