@@ -38,24 +38,25 @@ POST http://{API-SERVER}/v1/livestreams/{accountId}/live
 
 ##### Post Parameters
 
-| Parameter        | Default     | Description                                                  |
-| :--------------- | :---------- | :----------------------------------------------------------- |
-| **fullName**     |             | Tên đầy đủ của kênh                                          |
-| shortName        |             | Tên rút gọn của kênh                                         |
-| description      |             | Mô tả của kênh                                               |
-| tags             | ""          | Tags given for the event in a comma separated string. example: "bong-da,du-lich" |
-| mode             | normal | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
-| catchup          | true        | nếu set false, server sẽ không lưu lại video khi luồng phát kết thúc |
-| catchupType          | mp4 | loại catchup, **mp4**: lưu file catchup dưới dạng mp4, **hls**: lưu catchup dưới dạng hls theo số luồng transcode |
-| thumbnail        | true        | bật tắt hỗ trợ tạo ảnh thumbnail từ luồng trực tiếp          |
-| thumbWidth       | 400         | chiều rộng của thumbnail cần tạo, **min**: 50, **max**: 1920 |
-| thumbHeight      | 400         | chiều cao của thumbnail cần tạo, **min**: 50, **max**: 1080  |
-| thumbInterval    | 10          | Thời gian tạo thumb tính theo giây, **min**: 5, **max**: 100 |
-| publishTimeout   | 300         | Thời gian timeout của luồng khi không có dữ liệu media truyền lên tính theo giây , **min**: 5, **max**: 30 * 60 (30 phút) |
-| expire           | 86400       | Thời gian hết hạn nhận tín hiệu truyền lên của kênh tính theo giây, **min**: 60, **max**: 7 * 24 * 60 * 60 (7 ngày) |
-| transcode        | true        | Có bật chế độ transcode hay không?                           |
-| transcodeProfile | "720,480"   | Số lượng profile muốn transcode, Máy chủ hiện tại hỗ trợ 4 profile bao gồm: **1080**, **720**, **480**, **360** |
-| stopTimeout   | 0        | Thời gian timeout khi luồng chủ động ngắt  tải lên tính theo giây , **min**: 0, **max**: 30 * 60 (30 phút) |
+| Parameter        | Default   | Description                                                  |
+| :--------------- | :-------- | :----------------------------------------------------------- |
+| **fullName**     |           | Tên đầy đủ của kênh                                          |
+| shortName        |           | Tên rút gọn của kênh                                         |
+| description      |           | Mô tả của kênh                                               |
+| tags             | ""        | Tags given for the event in a comma separated string. example: "bong-da,du-lich" |
+| mode             | normal    | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
+| catchup          | true      | nếu set false, server sẽ không lưu lại luồng xem khi sự kiện kết thúc |
+| record           | false | Bật tắt tính năng lưu lại file mp4 từ nguồn phát khi sự kiện kết thúc, |
+| dvr           | false  | Bật tắt tính năng xem lại trên luồng trực tiếp. Thời gian xem lại tối đa là 2h |
+| thumbnail        | true      | bật tắt hỗ trợ tạo ảnh thumbnail từ luồng trực tiếp          |
+| thumbWidth       | 400       | chiều rộng của thumbnail cần tạo, **min**: 50, **max**: 1920 |
+| thumbHeight      | 400       | chiều cao của thumbnail cần tạo, **min**: 50, **max**: 1080  |
+| thumbInterval    | 10        | Thời gian tạo thumb tính theo giây, **min**: 5, **max**: 100 |
+| publishTimeout   | 300       | Thời gian timeout của luồng khi không có dữ liệu media truyền lên tính theo giây , **min**: 5, **max**: 30 * 60 (30 phút) |
+| expire           | 86400     | Thời gian hết hạn nhận tín hiệu truyền lên của kênh tính theo giây, **min**: 60, **max**: 7 * 24 * 60 * 60 (7 ngày) |
+| transcode        | true      | Có bật chế độ transcode hay không?                           |
+| transcodeProfile | "720,480" | Số lượng profile muốn transcode, Máy chủ hiện tại hỗ trợ 4 profile bao gồm: **1080**, **720**, **480**, **360** |
+| stopTimeout      | 0         | Thời gian timeout khi luồng chủ động ngắt  tải lên tính theo giây , **min**: 0, **max**: 30 * 60 (30 phút) |
 
 ##### Response
 
@@ -86,9 +87,9 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
 ```
 ##### URL Parameters
 
-| Parameter    | Description                 |
-| :----------- | :-------------------------- |
-| accountId    | Định danh của người phát    |
+| Parameter | Description              |
+| :-------- | :----------------------- |
+| accountId | Định danh của người phát |
 
 ##### Query Parameters
 
@@ -151,8 +152,8 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
 
 ##### Query Parameters
 
-| Parameter | Default | Description                  |
-| :-------- | :------ | :--------------------------- |
+| Parameter | Default | Description                                                  |
+| :-------- | :------ | :----------------------------------------------------------- |
 | guest     | false   | Sự kiện trả về theo góc nhìn của khách, ẩn 1 số thuộc tính cá nhân hoá |
 
 ##### Response
@@ -232,10 +233,7 @@ DELETE http://{API-SERVER}/v1/livestreams/{accountId}/{livestreamId}
 
 ##### URL Parameters
 
-| Parameter | Description                    |
-| :-------- | :----------------------------- |
-| accountId | Định danh của người dùng |
-| livestreamId   | Định danh của kênh cần dừng |
-
-
-
+| Parameter    | Description                 |
+| :----------- | :-------------------------- |
+| accountId    | Định danh của người dùng    |
+| livestreamId | Định danh của kênh cần dừng |
