@@ -1,6 +1,6 @@
 # Search
 
-Api cung cấp công cụ tìm kiếm, liệt kê danh sách các kênh, video 
+Api cung cấp công cụ tìm kiếm, liệt kê danh sách các kênh, video. **Api chỉ show với những kênh đang trực tiếp hoặc những kênh đã kết thúc có lưu lại chương trình**
 
 #### HTTP Request
 
