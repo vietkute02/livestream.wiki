@@ -9,9 +9,9 @@ Api kết nối nội bộ, giữa App Server và Livestream Api thực hiện c
 
 ## Api Version
 
-|Version| status|
-|---|---|
-|v1.0-poc|ready|
+| Version  | status |
+| -------- | ------ |
+| v1.0-poc | ready  |
 
 ## Phương thức kết nối
 
@@ -28,15 +28,25 @@ Các phương thức HTTP được phép:
 Kết quả trả về từ server được mô tả như sau:
 
 * HTTP status code: 
-	* 	200 `OK` - Yêu cầu thành công (Một số API có thể trả về giá trị 201 thay thế).
-	* 	201 `CREATED` - Yêu cầu thành công và tài nguyên được tạo.
-	* 	204 `No Content` - Yêu cầu thành công nhưng không có giá trị trả về được biểu diễn (i.e. Giá trị trả về rỗng).
-	* 	400 `Bad Request` - Yêu cầu không đúng hoặc thiếu dữ liệu truyền lên.
-	* 	401 `Unauthorized` - Xác thực thất bại.
-	* 	403 `Forbidden` - Truy cập không được phép.
-	* 	404 `Not Found` - Tài nguyên không tồn tại.
-	* 	405 `Method Not Allowed` - Phương thức Yêu cầu không được chấp nhận.
-        *       422 `Wrong param` - Sai tham số
+	* 200 `OK` - Yêu cầu thành công (Một số API có thể trả về giá trị 201 thay thế).
+	
+	* 201 `CREATED` - Yêu cầu thành công và tài nguyên được tạo.
+	
+	* 204 `No Content` - Yêu cầu thành công nhưng không có giá trị trả về được biểu diễn (i.e. Giá trị trả về rỗng).
+	
+	* 400 `Bad Request` - Yêu cầu không đúng hoặc thiếu dữ liệu truyền lên.
+	
+  * 401 `Unauthorized` - Xác thực thất bại.
+  
+  * 403 `Forbidden` - Truy cập không được phép.
+  
+  * 404 `Not Found` - Tài nguyên không tồn tại.
+  
+  * 	405 `Method Not Allowed` - Phương thức Yêu cầu không được chấp nhận.
+        
+  * 	422 `Wrong param` - Sai tham số
+        
+        
 * HTTP Response body
   * Content-Type: **application/json**
   * Body: Đối tượng **JSON**
@@ -71,12 +81,12 @@ curl http://example.com/api -X POST \
 
 ## Tài nguyên
 
-| Resource            | description                                                |
-| ------------------- | :--------------------------------------------------------- |
-| [Channel](channel)  | Luồng trực tiếp đang được phát hoặc chuẩn bị được phát     |
-| [Webhook](webhook)  | Url Callback các sự kiện live và offline luồng trực tiếp   |
-| [Search](search)    | Tìm kiếm kênh, video theo các tiêu chí đề ra               |
-| [Insighs & Analytics](analytic) | Thống kê và phân tích các luồng trực tiếp **coming soon**  |
+| Resource                        | description                                               |
+| ------------------------------- | :-------------------------------------------------------- |
+| [Channel](channel)              | Luồng trực tiếp đang được phát hoặc chuẩn bị được phát    |
+| [Webhook](webhook)              | Url Callback các sự kiện live và offline luồng trực tiếp  |
+| [Search](search)                | Tìm kiếm kênh, video theo các tiêu chí đề ra              |
+| [Insighs & Analytics](analytic) | Thống kê và phân tích các luồng trực tiếp **coming soon** |
 
 
 
