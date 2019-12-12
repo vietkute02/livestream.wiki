@@ -36,13 +36,14 @@ Kết quả trả về từ server được mô tả như sau:
 	* 	403 `Forbidden` - Truy cập không được phép.
 	* 	404 `Not Found` - Tài nguyên không tồn tại.
 	* 	405 `Method Not Allowed` - Phương thức Yêu cầu không được chấp nhận.
+        *       422 `Wrong param` - Sai tham số
 * HTTP Response body
   * Content-Type: **application/json**
   * Body: Đối tượng **JSON**
      * **ec**: Mã lỗi trả về
        	* 0: Thành công 
      * **data**: Dữ liệu trả về tương ứng với yêu cầu được mô tả chi tiết ở từng Api
-
+     * **msg**: message lỗi trả về với ec # 0 
 example
 ```json
 {
