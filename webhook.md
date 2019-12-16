@@ -13,8 +13,8 @@ Webhook cho phép App Server nhận thông báo từ Api Server theo các sự k
 ```json
 {
     "event": "channel_live",
-		"eventTime": 1476697473034 // thời gian theo timestamp dạng milisecond sự kiện diễn ra
-    ... phần còn lại của data channel, giống với hàm get kênh
+    "eventTime": 1476697473034  "thời gian theo timestamp dạng milisecond sự kiện diễn ra"
+    "... phần còn lại của dữ liệu kênh channel, giống với hàm get kênh"
 }
 ```
 
@@ -77,8 +77,8 @@ GET http://{API-SERVER}/v1/webhook
       ]
     }
   ],
-  "total": 1, // số lượng toàn bộ kết quả
-  "length": 1, // Độ dài mảng trả về
+  "total": 1,  "số lượng toàn bộ kết quả"
+  "length": 1, "Độ dài mảng trả về"
   "page": 0
 }
 ```
