@@ -3,54 +3,144 @@
 Webhook cho phép App Server nhận thông báo từ Api Server theo các sự kiện sau: 
 
 * Khi có 1 sự kiến trực tiếp bắt đầu được phát sóng hoặc kết thúc
-* Khi có VOD của luồng trực tiếp đã sẵn sàng khi luồng live kết thúc
-
-### Tạo Webhook
-
-Api cung cấp phương thức tạo webhook
-
-### Lấy danh sách webhook
-Api cung cấp phương thức lấy danh sách webhook đã thêm vào
-
-### Xoá Webhook
-api cung cấp phương thức xoá webhook đã được tạo
-
-
-
-| Field              | Type   | Description                                                  |
-| :----------------- | :----- | :----------------------------------------------------------- |
-| type               | String | Loại của webhook.                                            |
-| broadcastStartTime | Int32  | Timestamp in epoch milliseconds, thời gian broadcast được bắt đầu phát chỉ gửi khi loại là `event_live`. |
-| broadcastEndTime   | Int32  | Timestamp in epoch milliseconds thời gian của broadcast kết thúc, chỉ gửi khi loại là `event_ended`. |
-| livestreamId       | String | Định danh của luồng livestream.                              |
-| accountId          | String | Định danh của người phát                                     |
-| videoId            | String | Định danh của video khi đã phát xong                         |
-
-
-
+* Danh sách các event có thể được push:
+  * **channel_live**: Sự kiện bắt đầu live
+  * **channel_stop**: Sự kiện stop, người dùng ngắt dữ liệu truyền lên
+  * **channel_ended**:  Sự kiện kết thúc 
 
 `Sample Payload`: 
 
 ```json
 {
-    "type": "event_live",
-    "broadcastStartTime": 1476697473034,
-    "livestreamId": '',
-    "accountId": ''
-}
-
-{
-    "type": "event_ended",
-    "broadcastEndTime": 1478086913410,
-    "livestreamId": '',
-    "accountId": ''
-}
-
-{
-    "type": "vod_downloads_ready",
-    "accountId": '',
-    "livestreamId": '',
-    "videoId": ''
+    "event": "channel_live",
+		"eventTime": 1476697473034 // thời gian theo timestamp dạng milisecond sự kiện diễn ra
+    ... phần còn lại của data channel, giống với hàm get kênh
 }
 ```
 
+### Tạo Webhook
+
+Api cung cấp phương thức tạo webhook
+
+##### HTTP Request
+
+```
+POST http://{API-SERVER}/v1/webhook
+```
+
+##### Post Parameters
+
+| Parameter | Default | Description                                                  |
+| :-------- | :------ | :----------------------------------------------------------- |
+| uri       |         | Đường dẫn của webhook                                        |
+| event     |         | Danh sách sự kiện ứng với webhook này, "**all**: ứng với toàn bộ sự kiện, phân tách các sự kiện với nhau thông qua dấu ",", example: "**channel_live**,**channel_ended**" |
+
+##### Response
+
+```json
+{
+  "id": "123456" ,
+  "uri": "http://webhook.com",
+  "event": [
+    "channel_live"
+  ]
+}
+```
+
+### Lấy danh sách webhook
+Api cung cấp phương thức lấy danh sách webhook đã thêm vào
+
+##### HTTP Request
+
+```
+GET http://{API-SERVER}/v1/webhook
+```
+##### Query Parameters
+
+| Parameter | Default | Description                                                  |
+| :-------- | :------ | :----------------------------------------------------------- |
+| page      | 0       | tên trang. **min**: 0                                        |
+| length    | 10      | số lượng webhook trả về trong 1 page, **min** 1, **max** 100 |
+| event     |    | danh sách sự kiện muốn lọc webhook, các sự kiện được phân tách nhau bởi dấu "," |
+
+##### Response
+
+```json
+{
+  "data": [
+    {
+      "id": "5201198",
+      "uri": "http://example.com",
+      "event": [
+      	"channel_live",
+      	"channel_ended"
+      ]
+    }
+  ],
+  "total": 1, // số lượng toàn bộ kết quả
+  "length": 1, // Độ dài mảng trả về
+  "page": 0
+}
+```
+
+
+### Update Webhook
+
+##### HTTP Request
+
+```
+PUT http://{API-SERVER}/v1/webhook/{webhookId}
+```
+
+##### URL Parameters
+
+| Parameter    | Description                 |
+| :----------- | :-------------------------- |
+| webhookId    | Định danh của webhook  |
+
+##### Put Data
+
+* **Tương tự dữ liệu như tạo webhook**
+
+
+##### Response
+Dữ liệu webhook đã được update
+
+```json
+{
+  "id": "123456" ,
+  "uri": "http://webhook.com",
+  "event": [
+    "channel_live"
+  ]
+}
+```
+
+
+### Xoá Webhook
+Api cung cấp phương thức xoá webhook đã được tạo
+
+##### HTTP Request
+
+```
+GET http://{API-SERVER}/v1/webhook/{webhookId}
+```
+
+##### URL Parameters
+
+| Parameter    | Description                 |
+| :----------- | :-------------------------- |
+| webhookId   | Định danh của webhook  |
+
+##### Query Parameters
+
+| Parameter | Default | Description                                                  |
+| :-------- | :------ | :----------------------------------------------------------- |
+| event     |         | danh sách sự kiện cần xoá với webhook này, các sự kiện phân tách nhau bởi dấu "," |
+
+##### Response
+
+```json
+{   
+}
+```
