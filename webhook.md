@@ -3,18 +3,23 @@
 Webhook cho phép App Server nhận thông báo từ Api Server theo các sự kiện sau: 
 
 * Khi có 1 sự kiến trực tiếp bắt đầu được phát sóng hoặc kết thúc
+
 * Danh sách các event có thể được push:
   * **channel_live**: Sự kiện bắt đầu live
   * **channel_stop**: Sự kiện stop, người dùng ngắt dữ liệu truyền lên
   * **channel_ended**:  Sự kiện kết thúc 
+  
+* Http callback sẽ được gọi với method là **POST**, header:  **Content-Type: application/json**, dữ liệu Post data có dạng: 
 
-`Sample Payload`: 
+  
+
+  `Sample Payload`: 
 
 ```json
 {
     "event": "channel_live",
-    "eventTime": 1476697473034  "thời gian theo timestamp dạng milisecond sự kiện diễn ra"
-    "... phần còn lại của dữ liệu kênh channel, giống với hàm get kênh"
+		"eventTime": 1476697473034 // thời gian theo timestamp dạng milisecond sự kiện diễn ra
+    ... phần còn lại của data channel, giống với hàm get kênh
 }
 ```
 
@@ -77,8 +82,8 @@ GET http://{API-SERVER}/v1/webhook
       ]
     }
   ],
-  "total": 1,  "số lượng toàn bộ kết quả"
-  "length": 1, "Độ dài mảng trả về"
+  "total": 1, // số lượng toàn bộ kết quả
+  "length": 1, // Độ dài mảng trả về
   "page": 0
 }
 ```
