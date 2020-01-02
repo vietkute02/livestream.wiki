@@ -46,8 +46,8 @@ POST http://{API-SERVER}/v1/livestreams/{accountId}/live
 | tags             | ""        | Tags given for the event in a comma separated string. example: "bong-da,du-lich" |
 | mode             | normal    | Chế độ xem trực tiếp với 3 giá trị **normal**, **low-latency**, **ultra-low-latency** |
 | catchup          | true      | nếu set false, server sẽ không lưu lại luồng xem khi sự kiện kết thúc |
-| record           | false | Bật tắt tính năng lưu lại file mp4 từ nguồn phát khi sự kiện kết thúc, |
-| dvr           | false  | Bật tắt tính năng xem lại trên luồng trực tiếp. Thời gian xem lại tối đa là 2h |
+| record           | false     | Bật tắt tính năng lưu lại file mp4 từ nguồn phát khi sự kiện kết thúc, |
+| dvr              | false     | Bật tắt tính năng xem lại trên luồng trực tiếp. Thời gian xem lại tối đa là 2h |
 | thumbnail        | true      | bật tắt hỗ trợ tạo ảnh thumbnail từ luồng trực tiếp          |
 | thumbWidth       | 400       | chiều rộng của thumbnail cần tạo, **min**: 50, **max**: 1920 |
 | thumbHeight      | 400       | chiều cao của thumbnail cần tạo, **min**: 50, **max**: 1080  |
@@ -164,6 +164,7 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
       "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
       "livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
       "videoUrl": "https://cdn.example.com/livestream/list.m3u8",  // status: end
+  	  "recordUrl": "https://cdn.example.com/livestream/record.mp4" // link record stream từ nguồn định dạng mp4
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
