@@ -111,6 +111,8 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live
       "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
       "livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
       "videoUrl": "https://cdn.example.com/livestream/list.m3u8", // status: end
+      "recordUrl": "https://cdn.example.com/livestream/record.mp4" // link record stream từ nguồn định dạng mp4
+      "streamDuration": 6.035, // Thời gian của stream này
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
@@ -164,7 +166,8 @@ GET http://{API-SERVER}/v1/livestreams/{accountId}/live/{livestreamId}
       "thumbnailUrl": "https://cdn.example.com/livestream/poster-default.jpeg",
       "livestreamUrl": "https://cdn.example.com/livestream/list.m3u8",
       "videoUrl": "https://cdn.example.com/livestream/list.m3u8",  // status: end
-  	  "recordUrl": "https://cdn.example.com/livestream/record.mp4" // link record stream từ nguồn định dạng mp4
+      "recordUrl": "https://cdn.example.com/livestream/record.mp4" // link record stream từ nguồn định dạng mp4
+      "streamDuration": 6.035, // Thời gian của stream này
       "description": null,
       "fullName": "Captian's Interview",
       "shortName": null,
